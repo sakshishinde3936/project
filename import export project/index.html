@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Import Export Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1> Import Export Management System</h1>
+        <p>International Trade & Logistics Portal</p>
+    </header>
+
+    <div class="container">
+        <!-- Dashboard  -->
+        <section class="dashboard-cards">
+            <div class="card">
+                <h3>Total Orders</h3>
+                <p id="total-orders">2</p>
+            </div>
+            <div class="card">
+                <h3>Total Exports</h3>
+                <p id="total-exports">1</p>
+            </div>
+            <div class="card">
+                <h3>Total Imports</h3>
+                <p id="total-imports">1</p>
+            </div>
+            <div class="card">
+                <h3>Total Trade Value</h3>
+                <p id="total-value">$34,500</p>
+            </div>
+        </section>
+
+        <!-- New Order Form -->
+        <section class="form-section">
+            <h2>Create New Trade Order</h2>
+            <form id="order-form">
+                <div class="form-group">
+                    <label for="orderType">Order Type:</label>
+                    <select id="orderType" required>
+                        <option value="Export">Export</option>
+                        <option value="Import">Import</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="partyName"> Supplier Name:</label>
+                    <input type="text" id="partyName" placeholder="e.g., EuroFashion GmbH" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="country">Country:</label>
+                    <input type="text" id="country" placeholder="e.g., Germany" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="incoterm">Incoterm:</label>
+                    <select id="incoterm" required>
+                        <option value="FOB">FOB (Free On Board)</option>
+                        <option value="CIF">CIF (Cost, Insurance & Freight)</option>
+                        <option value="EXW">EXW (Ex Works)</option>
+                        <option value="DDP">DDP (Delivered Duty Paid)</option>
+                        <option value="cod">cod (cash on delivery)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="paymentMethod">Payment Method:</label>
+                    <select id="paymentMethod" required>
+                        <option value="Letter of Credit">Letter of Credit (LC)</option>
+                        
+                        <option value="Advance Payment">Advance Payment</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="amount">Total Amount (USD):</label>
+                    <input type="number" id="amount" placeholder="e.g., 15000" required>
+                </div>
+
+                <button type="submit" class="btn-submit">Add Trade Order</button>
+            </form>
+        </section>
+
+        <!-- Orders Table -->
+        <section class="table-section">
+            <h2>Active Trade Orders & Shipments</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Type</th>
+                        <th>Company</th>
+                        <th>Country</th>
+                        <th>Incoterm</th>
+                        <th>Payment</th>
+                        <th>Amount (USD)</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="orders-table-body">
+                   
+                </tbody>
+            </table>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
